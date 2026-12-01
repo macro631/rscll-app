@@ -877,7 +877,7 @@
   {
     "id": "RSCLL:B-03",
     "code": "B-03",
-    "name": "Sala de Monitoreo",
+    "name": "Oficina PNI",
     "type": "Recinto",
     "sectors": [
       "Piso 2 (B)"
@@ -913,7 +913,7 @@
   {
     "id": "RSCLL:B-05",
     "code": "B-05",
-    "name": "Oficina PNI",
+    "name": "Sala de Monitoreo",
     "type": "Recinto",
     "sectors": [
       "Piso 2 (B)"
