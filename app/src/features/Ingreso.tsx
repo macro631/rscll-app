@@ -17,7 +17,9 @@ export function Ingreso() {
     setEnviando(true);
     setError(null);
     try {
-      await b.iniciarSesion(email, clave);
+      // Comisión temporal: basta el nombre de usuario; se completa el dominio de las cuentas.
+      const usuario = email.trim();
+      await b.iniciarSesion(usuario.includes('@') ? usuario : `${usuario}@comision.local`, clave);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     } finally {
@@ -61,8 +63,8 @@ export function Ingreso() {
           ) : (
             <form onSubmit={entrar} className="formulario">
               <label>
-                Correo
-                <input type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
+                Usuario o correo
+                <input type="text" autoCapitalize="none" autoCorrect="off" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
               </label>
               <label>
                 Clave
